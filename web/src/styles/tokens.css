@@ -1,3 +1,21 @@
+/* Bundled locally (SIL OFL 1.1, see public/fonts/OFL-*.txt) so the
+   offline Android app renders the same fonts as the cloud version
+   without any Google Fonts request. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
 [data-theme="paper"] {
   --bg: #ECEBE7;

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 — 2026-12-13
+
+- Bundle Plus Jakarta Sans + Inter fonts locally (SIL OFL) so the
+  Android app matches the cloud version typography, fully offline.
+
 ## v1.0.0 — 2026-12-13
 
 First public Android release.

@@ -12,7 +12,7 @@ Prereqs:
   - JDK 17 on PATH.
 
 Usage: python3 android/tools/build_manual.py
-Output: ~/workspace/your_files/pilah-v1.0.0.apk (override with APK_OUT).
+Output: ~/workspace/your_files/pilah-v1.0.1.apk (override with APK_OUT).
 """
 import glob
 import os
@@ -119,8 +119,8 @@ def main():
         "--java", GEN,
         "--min-sdk-version", "26",
         "--target-sdk-version", "34",
-        "--version-code", os.environ.get("VERSION_CODE", "1"),
-        "--version-name", os.environ.get("VERSION_NAME", "1.0.0"),
+        "--version-code", os.environ.get("VERSION_CODE", "2"),
+        "--version-name", os.environ.get("VERSION_NAME", "1.0.1"),
         "--auto-add-overlay",
         "-A", os.path.join(SRC, "assets"),
         "-R", app_flat,
@@ -155,7 +155,7 @@ def main():
     aligned_apk = os.path.join(BUILD, "app-aligned.apk")
     out_apk = os.environ.get(
         "APK_OUT",
-        os.path.join(HOME, "workspace", "your_files", "pilah-v1.0.0.apk"),
+        os.path.join(HOME, "workspace", "your_files", "pilah-v1.0.1.apk"),
     )
     os.makedirs(os.path.dirname(out_apk), exist_ok=True)
     run([ZIPALIGN, "-f", "4", unsigned_apk, aligned_apk])
