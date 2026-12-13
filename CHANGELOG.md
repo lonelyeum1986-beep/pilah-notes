@@ -1,0 +1,17 @@
+# Changelog
+
+## v1.0.0 — 2026-12-13
+
+First public Android release.
+
+- Native offline Android app (package `app.pilah.notes`, Android 8+):
+  structured block editor (headings, checklists, tables, toggles,
+  callouts, code, images), folders with 3-level nesting, pinning,
+  tags, search, trash/restore, import/export (Markdown/JSON).
+- On-device accounts: email + password stored as salted PBKDF2 hash,
+  PIN vault for private folders/notes with lockout and
+  password-based recovery.
+- Web clipper and bookmark import, optional AI assistant with your
+  own Gemini API key (local fallback without one).
+- No cloud endpoint, analytics, or tracking baked into the APK;
+  exports saved to the Downloads folder.

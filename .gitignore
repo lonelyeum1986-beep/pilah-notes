@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+server/data/
+brand/
+brand.local/
+ref/
+ref.local/
+*.log
+.DS_Store
+Thumbs.db
+android/build/
+android/app/src/main/assets/www/
+android/local.properties
+*.apk
