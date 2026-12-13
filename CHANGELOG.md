@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.3 — 2026-12-13
+
+- Android status bar and navigation bar now follow the app theme
+  (paper/ink) instead of staying light in dark mode.
+
 ## v1.0.2 — 2026-12-13
 
 - Ship static per-weight font instances (Inter 400–700, Plus Jakarta

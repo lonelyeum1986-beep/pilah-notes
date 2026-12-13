@@ -284,6 +284,7 @@ declare global {
   interface Window {
     PilahNative?: {
       saveTextFile: (filename: string, mime: string, content: string) => void;
+      setDarkTheme?: (dark: boolean) => void;
     };
   }
 }

@@ -109,6 +109,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    window.PilahNative?.setDarkTheme?.(theme === 'ink');
     try {
       localStorage.setItem('pilah_theme', theme);
     } catch {}

@@ -17,6 +17,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.view.View
 import android.widget.Toast
 import java.io.File
 
@@ -159,7 +160,35 @@ class MainActivity : Activity() {
         else -> "application/octet-stream"
     }
 
+    /** Matches the Android status/navigation bars to the app theme. */
+    fun applySystemBars(dark: Boolean) {
+        val color = if (dark) 0xFF1E201F.toInt() else 0xFFECEBE7.toInt()
+        window.statusBarColor = color
+        window.navigationBarColor = color
+        var flags = window.decorView.systemUiVisibility
+        flags = if (dark) {
+            flags and View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.inv()
+        } else {
+            flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            flags = if (dark) {
+                flags and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+            } else {
+                flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            }
+        }
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = flags
+    }
+
     inner class NativeBridge {
+        /** Called by the web UI whenever the paper/ink theme changes. */
+        @JavascriptInterface
+        fun setDarkTheme(dark: Boolean) {
+            runOnUiThread { applySystemBars(dark) }
+        }
+
         /** Saves an exported note/backup file into the public Downloads folder. */
         @JavascriptInterface
         fun saveTextFile(filename: String, mime: String, content: String) {
