@@ -65,40 +65,38 @@ def main():
         k = size / 256
         img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        from PIL import ImageChops
-        def bez(p0, p1, p2, p3, n=240):
+        import math
+        def arc(cx, cy, r, a0, a1, n=40):
+            return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+                     cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)))
+                    for i in range(n + 1)]
+        def bez(p0, p1, p2, p3, n=60):
             out = []
             for i in range(n + 1):
                 t = i / n
-                x = (1-t)**3*p0[0] + 3*(1-t)**2*t*p1[0] + 3*(1-t)*t*t*p2[0] + t**3*p3[0]
-                y = (1-t)**3*p0[1] + 3*(1-t)**2*t*p1[1] + 3*(1-t)*t*t*p2[1] + t**3*p3[1]
-                out.append((x, y))
+                out.append(((1-t)**3*p0[0] + 3*(1-t)**2*t*p1[0]
+                            + 3*(1-t)*t*t*p2[0] + t**3*p3[0],
+                            (1-t)**3*p0[1] + 3*(1-t)**2*t*p1[1]
+                            + 3*(1-t)*t*t*p2[1] + t**3*p3[1]))
             return out
-        curve = (bez((34, 100), (76, 88), (104, 92), (126, 108))
-                 + bez((126, 108), (148, 124), (178, 134), (222, 130)))
         d.rounded_rectangle([0, 0, 255 * k, 255 * k], radius=56 * k,
                             fill=(24, 27, 26, 255))
-        layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).rounded_rectangle(
-            [48 * k, 52 * k, 208 * k, 140 * k], radius=36 * k,
-            fill=(167, 171, 168, 255))
-        mask = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(mask).polygon(
-            [(0, 0), (size, 0)]
-            + [(x * k, (y - 8) * k) for x, y in reversed(curve)]
-            + [(0, (curve[0][1] - 8) * k)], fill=255)
-        layer.putalpha(ImageChops.darker(layer.split()[3], mask))
-        img.alpha_composite(layer)
-        layer2 = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-        ImageDraw.Draw(layer2).rounded_rectangle(
-            [48 * k, 112 * k, 208 * k, 204 * k], radius=36 * k,
-            fill=(236, 235, 231, 255))
-        mask2 = Image.new("L", (size, size), 0)
-        ImageDraw.Draw(mask2).polygon(
-            [(x * k, (y + 8) * k) for x, y in curve] + [(size, size), (0, size)],
-            fill=255)
-        layer2.putalpha(ImageChops.darker(layer2.split()[3], mask2))
-        img.alpha_composite(layer2)
+        top = ([(78, 52), (176, 52)] + arc(176, 84, 32, -90, 0)
+               + [(208, 104)] + arc(186, 104, 22, 0, 90) + [(154, 126)]
+               + bez((154, 126), (142, 126), (134, 118), (126, 108))
+               + bez((126, 108), (116, 98), (104, 96), (90, 96))
+               + [(64, 96)] + arc(64, 80, 16, 90, 180) + [(48, 78)]
+               + arc(78, 78, 30, 180, 270))
+        bottom = ([(70, 124), (102, 124)]
+                  + bez((102, 124), (114, 124), (122, 132), (130, 140))
+                  + bez((130, 140), (140, 150), (152, 154), (166, 154))
+                  + [(192, 154)] + arc(192, 170, 16, -90, 0) + [(208, 172)]
+                  + arc(178, 172, 30, 0, 90) + [(80, 204)]
+                  + arc(80, 172, 32, 90, 180) + [(48, 146)]
+                  + arc(70, 146, 22, 180, 270))
+        d.polygon([(x * k, y * k) for x, y in top], fill=(167, 171, 168, 255))
+        d.polygon([(x * k, y * k) for x, y in bottom],
+                  fill=(236, 235, 231, 255))
         for folder, px in [("mipmap-mdpi", 48), ("mipmap-hdpi", 72),
                            ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144),
                            ("mipmap-xxxhdpi", 192)]:

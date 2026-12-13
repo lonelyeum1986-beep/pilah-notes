@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-    <clipPath id="topClip">
-      <path d="M0 0 H256 V122 C178 126 148 116 126 100 C104 84 76 80 34 92 L0 92 Z"/>
-    </clipPath>
-    <clipPath id="bottomClip">
-      <path d="M0 108 C76 96 104 100 126 116 C148 132 178 142 256 138 V256 H0 Z"/>
-    </clipPath>
-  </defs>
   <rect width="256" height="256" rx="56" fill="#181B1A"/>
-  <rect x="48" y="52" width="160" height="88" rx="36" fill="#A7ABA8" clip-path="url(#topClip)"/>
-  <rect x="48" y="112" width="160" height="92" rx="36" fill="#ECEBE7" clip-path="url(#bottomClip)"/>
+  <path fill="#A7ABA8" d="M78 52 H176 A32 32 0 0 1 208 84 V104 A22 22 0 0 1 186 126 H154 C142 126 134 118 126 108 C116 98 104 96 90 96 H64 A16 16 0 0 1 48 80 V78 A30 30 0 0 1 78 52 Z"/>
+  <path fill="#ECEBE7" d="M70 124 H102 C114 124 122 132 130 140 C140 150 152 154 166 154 H192 A16 16 0 0 1 208 170 V172 A30 30 0 0 1 178 204 H80 A32 32 0 0 1 48 172 V146 A22 22 0 0 1 70 124 Z"/>
 </svg>
