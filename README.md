@@ -4,7 +4,7 @@ A calm, offline-first notes app for Android: structured block editor,
 folders with nesting, and a PIN vault for private notes. Everything
 lives on your phone — no account server, no analytics, no tracking.
 
-![pilah screenshot](docs/screenshot.png)
+![pilah screenshot](docs/screenshot.png?v=2)
 
 ## Download
 
