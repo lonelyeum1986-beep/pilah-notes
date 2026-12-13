@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.2 — 2026-12-13
+
+- Ship static per-weight font instances (Inter 400–700, Plus Jakarta
+  Sans 500–800): Android WebView rendered the variable font at its
+  default weight, so headings looked less bold than the cloud version.
+
 ## v1.0.1 — 2026-12-13
 
 - Bundle Plus Jakarta Sans + Inter fonts locally (SIL OFL) so the
